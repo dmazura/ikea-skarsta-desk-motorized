@@ -1,0 +1,199 @@
+(footprint "Fuse_Bourns_MF-R020_P5.10mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bourns MF-R020 PPTC, radial, lead spacing 5.1 mm, lead 0.51 mm, body 7.4 x 3.1 mm max")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "adbf5ff5-5f72-4c38-bce8-48826eeb1470")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d2d77cdc-ab41-4c6f-849e-c3051f0a7c97")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1543d9ba-b622-4813-82b9-3b1f2ad890d9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "96ea7b90-996b-40cd-9d68-fdc30095c835")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.27 -1.67)
+		(end 6.369999 -1.67)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8117d825-276e-4773-9f9f-91b1cc48a8b4")
+	)
+	(fp_line
+		(start -1.27 1.67)
+		(end -1.27 -1.67)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6ecf5a5d-fd2b-439a-be0f-0afe5d660412")
+	)
+	(fp_line
+		(start 6.369999 -1.67)
+		(end 6.369999 1.67)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ea091ef3-95d1-4a25-a93c-0fdffd0c1358")
+	)
+	(fp_line
+		(start 6.369999 1.67)
+		(end -1.27 1.67)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "1409235b-941b-4e86-b81f-295d4119fd6a")
+	)
+	(fp_line
+		(start -1.45 -1.85)
+		(end 6.55 -1.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c388fb23-ea10-47c7-b476-d478e78fef4d")
+	)
+	(fp_line
+		(start -1.45 1.85)
+		(end -1.45 -1.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "316d869a-eaba-4458-bce5-8541c81cb88f")
+	)
+	(fp_line
+		(start 6.55 -1.85)
+		(end 6.55 1.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "f36449ab-2d69-4d25-8e01-43d1716831df")
+	)
+	(fp_line
+		(start 6.55 1.85)
+		(end -1.45 1.85)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "a803bc03-9010-48f4-8b39-e13804b76019")
+	)
+	(fp_line
+		(start -1.15 -1.55)
+		(end 6.25 -1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8bc5ae36-c712-4a18-86f7-5e482e40ada0")
+	)
+	(fp_line
+		(start -1.15 1.55)
+		(end -1.15 -1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c5470e3e-94ae-46ef-a487-71dc82aa3849")
+	)
+	(fp_line
+		(start 6.25 -1.55)
+		(end 6.25 1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f053484e-5e01-4239-afea-68dd6aa29ca9")
+	)
+	(fp_line
+		(start 6.25 1.55)
+		(end -1.15 1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a552f95e-03ed-425f-98d0-421d2ea26254")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.9 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "58ae5217-8e87-44a5-b24e-3b8feee548e6")
+	)
+	(pad "2" thru_hole circle
+		(at 5.1 0)
+		(size 1.9 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "77c27885-6ac3-4a1d-9b61-5fc9565325de")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_BelFuse_0ZRE_0ZRE0012FF_L8.3mm_W3.8mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -17.41797079)
+		)
+	)
+)

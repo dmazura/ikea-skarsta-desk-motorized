@@ -1,0 +1,320 @@
+(footprint "JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical_Drill1.1"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "JST XH series connector, B8B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf) | SKARSTA: otvor 1,1 mm (JST 1,0 mm), potisk 0,15 mm")
+	(tags "connector JST XH vertical")
+	(property "Reference" "REF**"
+		(at 8.75 -3.55 0)
+		(layer "F.SilkS")
+		(uuid "179273b7-58ba-40a9-b199-51043e48594f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+		(at 8.75 4.6 0)
+		(layer "F.Fab")
+		(uuid "731a464e-3666-4343-ade2-f16b8b38bc34")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb7613cc-0397-4913-874d-06dab6d81ef6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f1c7a620-d54a-4595-aaf5-83c7e2a64293")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "connector/JST"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b209b045-f49b-4d65-9e03-be2936f748b5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.85 -2.75)
+		(end -2.85 -1.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "00402d90-e0ad-4e4a-b82a-ccc80265cd6f")
+	)
+	(fp_line
+		(start -2.55 -0.2)
+		(end -1.8 -0.2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "589e6baf-f7da-47b8-9918-a78ac455fce2")
+	)
+	(fp_line
+		(start -1.8 -0.2)
+		(end -1.8 2.75)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4b0ff60e-c8e7-4dbe-8b4d-d2a980cdda62")
+	)
+	(fp_line
+		(start -1.8 2.75)
+		(end 8.75 2.75)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a17e5b32-d43f-49d9-a869-13fd0b5b179b")
+	)
+	(fp_line
+		(start -1.6 -2.75)
+		(end -2.85 -2.75)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "87658a20-00e1-4157-9acc-bca14019ff8e")
+	)
+	(fp_line
+		(start 19.3 -0.2)
+		(end 19.3 2.75)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4cad32e1-f67d-4f57-a2cd-8e87fe1d87ea")
+	)
+	(fp_line
+		(start 19.3 2.75)
+		(end 8.75 2.75)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0997d62f-60bc-4e03-8f67-9b52028626b3")
+	)
+	(fp_line
+		(start 20.05 -0.2)
+		(end 19.3 -0.2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e10a1fbd-dedd-476a-a459-a5909602438b")
+	)
+	(fp_rect
+		(start -2.56 -2.46)
+		(end 20.06 3.51)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "91554217-447c-4039-9651-a16b4231d711")
+	)
+	(fp_rect
+		(start -2.55 -2.45)
+		(end -0.75 -1.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "a4636cef-12dc-4793-abfa-64bf5cfb8a6e")
+	)
+	(fp_rect
+		(start 0.75 -2.45)
+		(end 16.75 -1.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2ba0b356-81c2-48f5-b9f0-ee5cb7e10e70")
+	)
+	(fp_rect
+		(start 18.25 -2.45)
+		(end 20.05 -1.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2cbfd33d-9eef-4710-b89a-9ae29ea7a0cd")
+	)
+	(fp_rect
+		(start -2.95 -2.85)
+		(end 20.45 3.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ba0c358f-1c16-4b5b-8026-02985a57cfdc")
+	)
+	(fp_line
+		(start -0.625 -2.35)
+		(end 0 -1.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "81520f13-1286-4a6e-8f34-0a5bd211927b")
+	)
+	(fp_line
+		(start 0 -1.35)
+		(end 0.625 -2.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "107816a0-f7ed-4e93-a21e-0d94c53cf508")
+	)
+	(fp_rect
+		(start -2.45 -2.35)
+		(end 19.95 3.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c5d8216a-2d72-4caf-a53d-07a64eb32aba")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 8.75 2.7 0)
+		(layer "F.Fab")
+		(uuid "fe64d053-944d-43e8-bd94-7febb1e1989b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.147059)
+		(uuid "ba262b1a-637b-4368-9f39-4955280aacee")
+	)
+	(pad "2" thru_hole oval
+		(at 2.5 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a62bfa18-98f4-43b0-82be-5beafccf17dc")
+	)
+	(pad "3" thru_hole oval
+		(at 5 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "34222a3a-0094-4c9d-b807-e6ff3905d346")
+	)
+	(pad "4" thru_hole oval
+		(at 7.5 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0e484eb9-ee4b-49bc-8668-d9278480bdbe")
+	)
+	(pad "5" thru_hole oval
+		(at 10 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4f928360-4579-499e-8dcd-caf86f8cf99b")
+	)
+	(pad "6" thru_hole oval
+		(at 12.5 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "47088a94-5934-4cad-b3f8-8e037e2f68b8")
+	)
+	(pad "7" thru_hole oval
+		(at 15 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0e8657ac-f68c-44ed-8f50-b17595fa3aaa")
+	)
+	(pad "8" thru_hole oval
+		(at 17.5 0)
+		(size 1.7 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "044e8999-c4ac-4dcc-bf8e-cb4f95be678d")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

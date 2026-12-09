@@ -1,0 +1,1110 @@
+# =============================================================================
+# IKEA SKARSTA motorization - ESPHome firmware
+#
+#   ESP32-DevKitC (WROOM-32) + Cytron MD13S + Chihai CHR-GM37-550ABHL 24 V 1:150 (AB Hall, 17 PPR)
+#   + INA226 + external shunt + SSD1306 + 5 buttons (16 mm, LED backlight) + 1x NC bottom limit switch
+#
+# Rev J (2026-10-14): top limit switch removed, only the bottom NC limit switch remains.
+# Rev D (2026-09-28): main power supply = a 20 V / 3.25 A laptop adapter (psu_profile LENOVO20),
+# Mean Well GST90A24 is a backup only. The build goes in stages (build_stage 1–5).
+#
+# Rev C: the electronics sit in the rear box. The OLED, 5 buttons and the main power switch are
+# in the controller under the front edge of the desktop, connected by cable J8 (~1.5 m, LiYCY 12×0.14).
+#   - The OLED has its OWN I2C bus (GPIO27/GPIO13, 100 kHz): a faulty J8 cable must not
+#     take down the INA226 bus, which the current protection depends on.
+#   - The OLED is redrawn ONLY WHILE THE DESK IS STATIONARY: one frame at 100 kHz blocks
+#     the loop for ~0.1 s, during a move that would break the SR-4 budget (< 150 ms).
+#   - Buttons: J8 -> 100 nF to GND -> 1 kΩ -> GPIO (internal pull-up), debounce 30 ms.
+#   - Rev C.2: backlight of the 5 buttons (LED 3–6 V) = GPIO4 -> 1 kΩ -> BC337-40 (low-side),
+#     10 kΩ GPIO4-GND keeps the LEDs off during boot. Pattern in backlight_logic.h.
+#
+# The motion logic lives in skarsta_logic.h (plain C++, tested by the simulation in
+# firmware/test/sim_test.cpp). This YAML only reads inputs, calls
+# Controller::step() every 20 ms and writes PWM/DIR.
+#
+# Validate: esphome config firmware/skarsta.yaml
+# Compile:  esphome compile firmware/skarsta.yaml
+# =============================================================================
+
+substitutions:
+  name: skarsta
+  friendly_name: "Desk"
+
+  # ---- Rev D: BUILD STAGE ------------------------------------------------------
+  # Raise it after each build stage is finished and tested. A stage only REMOVES features, never adds any.
+  #   1 = hold-to-move only with ▲/▼ (release = stop), duty cycle max 0.5, max 15 s per press,
+  #       no homing, presets, targets or moves from HA. Bottom limit switch and INA226 optional
+  #       (if they deliver data, they are enforced). A jumper in J4 replaces the bottom limit switch
+  #   2 = + bottom limit switch required (plausibility checks R1/R2), homing, duty cycle max 0.7, targets off
+  #   3 = + INA226 required, presets, targets, position saved to flash
+  #   4, 5 = everything (moves from HA depending on the "Remote moves allowed" switch)
+  build_stage: "4"
+
+  # ---- Rev D: POWER SUPPLY PROFILE ---------------------------------------------------
+  #   LENOVO20   = 20 V / 3.25 A laptop adapter (main): v_bus_min 16 V, i_supply_max 3.0 A,
+  #                motor ~17 % slower than on 24 V
+  #   MEANWELL24 = Mean Well GST90A24 24 V / 3.75 A (backup): v_bus_min 20 V, i_supply_max 4.0 A
+  # The values live in skarsta_logic.h (apply_psu_profile), tests T29–T30.
+  psu_profile: LENOVO20
+
+  # ---- CALIBRATION -----------------------------------------------------------
+  # x4 quadrature pulses per 1 cm: 17 PPR * 4 * 150 * 2 rev/cm = 20400  (NOMINAL, Chihai CHR-GM37-550ABHL 1:150)
+  # The real gear ratio is not an integer, so it is calibrated in build stage 2: travel of 20 cm / change in "Encoder count".
+  # The values below are placeholders, not a calibration. Every desk needs its own.
+  # If the encoder has 11 PPR -> 13200. No load at 20 V ~83 rpm = ~14100 pulses/s = ~0.69 cm/s.
+  counts_per_cm: "20400"     # NOMINAL from the gear ratio. Calibrate: move the desk about 30 cm, measure with a tape, divide the change in "Encoder count" by the distance
+  h_home: "66.0"        # cm, PLACEHOLDER: desktop height where the bottom limit switch trips. Measure after the first homing
+  h_min: "67.0"         # cm, PLACEHOLDER: bottom SW limit = h_home + 1
+  h_max: "118.0"        # cm, PLACEHOLDER: top SW limit. Keep it at least 1.5 cm below the mechanical end stop of your desk
+  invert_encoder: "false"  # set to true if "Encoder count" decreases while the desk moves up
+
+  # ---- motion ------------------------------------------------------------------
+  duty_max: "0.90"      # duty cycle cap = speed cap of the IKEA gearbox
+  duty_min: "0.35"
+  duty_homing: "0.60"
+  duty_unhomed: "0.50"
+  duty_floor: "0.20"   # minimum denominator for supply -> motor current estimate
+  ramp_per_s: "1.0"     # 0 -> 100 % in 1 s
+  decel_cm: "2.0"
+  stop_early_cm: "0.05"
+  backoff_cm: "1.5"
+  backoff_up_cm: "1.5"
+  bot_wrong_height_cm: "3.0"
+  bot_release_max_cm: "5.0"
+  backoff_max_ms: "6000"   # was 3000: the speed with 1:150 is ~0.69 cm/s, a 1.5 cm back-off takes ~2x longer
+  preset_min_press_ms: "300"
+  preset_prestart_ms: "400"
+
+  # ---- protection (INA226 measures supply current ~= duty cycle * motor current) ---
+  i_limit_up: "2.4"     # motor A, default BEFORE calibration. ESTIMATE to verify in build stage 3: ~1.38 Nm/A at the output on (I - 0.65 A no-load), i.e. 1.2 Nm ≈ 1.5 A, 2.4 A ≈ 2.4 Nm, gearbox limit 3.4 Nm ≈ 3.1 A. After calibration = I_run_max + 0.5 A, max 2.8. Can be tuned at runtime with the "Current limit up" number
+  i_limit_down: "2.0"   # motor A, default. Exceeding it while moving down = collision -> back-off upwards
+  i_abs_max: "3.0"      # motor A, a single sample after the start-up tolerance -> stop (ESTIMATE: 3.0 A ≈ 3.2 Nm, below the 3.4 Nm gearbox limit, verify in build stage 3)
+  i_min_coupled: "0.0"  # motor A, 0 = disabled. After calibration ~0.8x the steady current of a downward move
+  shunt_resistance: "0.00909"  # Ω, R100 on the module in parallel with the external 0.01 Ω shunt
+  ina_fresh_ms: "100"   # ~6x the 15 ms update_interval (margin for Wi-Fi jitter). An older sample is not valid
+  # i_supply_max and v_bus_min are set by psu_profile (above)
+  max_run_ms: "180000"  # 52 cm: ~85-95 s at 20 V under load (0.69 cm/s no-load), a heavy lift ~2 min. 180 s is a safety margin (sim T30)
+  homing_max_run_ms: "240000"
+  stall_window_ms: "300"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  comment: "IKEA SKARSTA crank desk motorization"
+  includes:
+    - skarsta_logic.h
+    - buttons_logic.h
+    - backlight_logic.h
+  on_shutdown:
+    priority: 700
+    then:
+      - lambda: |-
+          // Before any reboot (OTA, restart button): PWM off immediately.
+          id(motor_pwm).set_level(0.0f);
+          id(backlight_pwm).set_level(0.0f);
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [quad_encoder]
+
+esp32:
+  board: esp32dev
+  # ESPHome 2026.8.1 validates/compiles with >=5 s. quad_encoder.cpp reconfigures
+  # the already-created IDF task watchdog to 2 s at runtime; ESPHome only adds
+  # its loop task afterwards and does not reconfigure the timeout.
+  watchdog_timeout: 5s
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+  logs:
+    sensor: WARN
+    ina226: WARN
+
+api:
+  reboot_timeout: 0s          # the desk must not reboot just because HA is down
+  encryption:
+    key: !secret api_encryption_key
+  actions:
+    - action: goto_height
+      variables:
+        height: float
+      then:
+        - lambda: |-
+            skarsta::ctrl().goto_cm(height, true, id(remote_allowed).state);
+            id(publish_status).execute();
+    - action: stop
+      then:
+        - lambda: 'skarsta::ctrl().stop("Stop (HA)");'
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+    on_begin:
+      then:
+        - lambda: |-
+            skarsta::ctrl().set_ota_lock(true);
+            id(motor_pwm).set_level(0.0f);
+            ESP_LOGW("skarsta", "OTA begin - motor locked");
+    on_error:
+      then:
+        - lambda: 'skarsta::ctrl().set_ota_lock(false);'
+  - platform: web_server
+    on_begin:
+      then:
+        - lambda: |-
+            skarsta::ctrl().set_ota_lock(true);
+            id(motor_pwm).set_level(0.0f);
+            ESP_LOGW("skarsta", "OTA begin - motor locked");
+    on_error:
+      then:
+        - lambda: 'skarsta::ctrl().set_ota_lock(false);'
+
+safe_mode:
+
+captive_portal:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+  ap:
+    ssid: "Skarsta Fallback"
+    password: !secret ap_password
+
+preferences:
+  flash_write_interval: 5min  # the position is written explicitly (sync) on start/stop
+
+i2c:
+  # Bus 1: INA226 on unverified pull-ups / Dupont wires -> 100 kHz.
+  - id: bus_i2c
+    sda: GPIO21
+    scl: GPIO22
+    frequency: 100kHz
+    scan: true
+  # Bus 2: only the OLED in the controller, over cable J8 ~1.5 m (~300 pF) -> 100 kHz,
+  # 2.2 kΩ pull-ups at the ESP.
+  - id: bus_oled
+    sda: GPIO27
+    scl: GPIO13
+    frequency: 100kHz
+    scan: true
+
+# ----------------------------------------------------------------------------
+# State
+# ----------------------------------------------------------------------------
+globals:
+  - id: last_state
+    type: int
+    initial_value: "-1"
+  - id: btn_suppress          # pressing P1–P3 during a move = STOP only (arrows: buttons_logic.h)
+    type: bool
+    initial_value: "false"
+  - id: ina_current_last_ms
+    type: uint32_t
+    initial_value: "0"
+  - id: ina_bus_last_ms
+    type: uint32_t
+    initial_value: "0"
+  - id: ina_current_duty      # actual duty cycle at the moment of the current sample
+    type: float
+    initial_value: "0.0f"
+  - id: motor_duty_applied
+    type: float
+    initial_value: "0.0f"
+  - id: backlight_user        # brightness set in HA (output of the light entity, gamma already applied), 0..1
+    type: float
+    initial_value: "0.0f"
+  - id: oled_note             # short note (preset saved/rejected), only while stationary
+    type: std::string
+    initial_value: '""'
+  - id: oled_note_until
+    type: uint32_t
+    initial_value: "0"
+
+quad_encoder:
+  id: enc
+  pin_a: GPIO34               # input-only, EXTERNAL 4k7 pull-up to 3V3
+  pin_b: GPIO35
+  glitch_filter: 1us
+  invert_direction: ${invert_encoder}
+
+# ----------------------------------------------------------------------------
+# Motor: PWM -> 74HCT153 1Y (HW interlock) -> MD13S PWM; DIR -> mux S0, 2Y (buffer 5 V) -> MD13S DIR
+# Both pins have a 10k pull-down. On a CPU-only reset a very early constructor hook
+# resets LEDC and pulls GPIO25/26 low. If the CPU hangs while running, a residual window
+# of at most 2 s remains until the task WDT fires (the bottom HW limit switch/interlock works independently).
+# ----------------------------------------------------------------------------
+output:
+  - platform: ledc
+    id: motor_pwm
+    pin: GPIO25
+    frequency: 20000Hz
+    channel: 0
+  - platform: gpio
+    id: motor_dir
+    pin: GPIO26
+
+  # ---- Rev C.2: button backlight --------------------------------------------
+  # GPIO4 -> 1 kΩ -> base of BC337-40, 10 kΩ GPIO4-GND (off during boot/reset).
+  # Collector = LED− (J8 pin 11), LED+ = +5 V via PTC 0.2 A (J8 pin 12).
+  # 1 kHz: no visible flicker, few edges in the J8 cable next to the OLED I2C lines,
+  # no inductor -> nothing whines. GPIO4 is not a strapping pin.
+  - platform: ledc
+    id: backlight_pwm
+    pin: GPIO4
+    frequency: 1000Hz
+    # Channel 2 uses LEDC timer 1. Channels 0/1 share timer 0, so channel 1
+    # would reconfigure the 20 kHz motor PWM to the backlight's 1 kHz timer.
+    channel: 2
+  # The light entity only writes the user's "wish" here. The actual brightness (100 % while moving,
+  # blinking on FAULT, breathing when not homed) is computed by the interval below.
+  - platform: template
+    id: backlight_req
+    type: float
+    write_action:
+      - lambda: 'id(backlight_user) = state;'
+
+# ----------------------------------------------------------------------------
+# Sensors
+# ----------------------------------------------------------------------------
+sensor:
+  - platform: ina226
+    id: ina
+    i2c_id: bus_i2c
+    address: 0x40
+    shunt_resistance: ${shunt_resistance} ohm
+    max_current: 10A              # 306 µA/bit, ~10.03 A full scale (5 A gave only ~5.01 A)
+    adc_time: 1100us
+    adc_averaging: 4             # 2 x 1.1 ms x 4 = 8.8 ms per sample
+    update_interval: 15ms        # 8.8 ms conversion + 15 ms cadence + <3 ms I2C + 100 ms dwell + 20 ms loop < 146.8 ms
+    shunt_voltage:
+      id: ina_shunt_voltage
+      internal: true
+      accuracy_decimals: 6
+      on_raw_value:
+        - lambda: |-
+            if (!isnan(x)) {
+              id(ina_current_last_ms) = millis();
+              id(ina_current_duty) = id(motor_duty_applied);
+              id(ina_current).publish_state(fabsf(x) / ${shunt_resistance});
+            }
+    current:
+      id: ina_calibrated_current  # diagnostic only; POR can clear INA226 calibration
+      internal: true
+    bus_voltage:
+      id: ina_bus
+      name: "Supply voltage"
+      accuracy_decimals: 1
+      on_raw_value:
+        - lambda: 'if (!isnan(x)) id(ina_bus_last_ms) = millis();'
+      filters:
+        - throttle: 5s
+    power:
+      name: "Motor supply power"
+      filters:
+        - throttle: 5s
+
+  - platform: template
+    id: ina_current
+    name: "Motor supply current"
+    unit_of_measurement: A
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: never       # shunt_voltage callback publishes every sample
+    filters:
+      - throttle: 1s
+
+  - platform: template
+    id: motor_estimated_current
+    name: "Motor estimated current"
+    unit_of_measurement: A
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: never       # 1 s moving-window maximum is published by the control loop
+
+  - platform: template
+    id: height_sensor
+    name: "Desk height"
+    unit_of_measurement: cm
+    accuracy_decimals: 1
+    icon: mdi:desk
+    update_interval: never       # published from the interval (1 s when stationary, 250 ms while moving)
+
+  - platform: template
+    id: speed_sensor
+    name: "Desk speed"
+    unit_of_measurement: cm/s
+    accuracy_decimals: 2
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    id: enc_count_sensor
+    name: "Encoder count"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 1s
+    lambda: 'return (float) id(enc).get_count();'
+
+  - platform: wifi_signal
+    name: "WiFi signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+
+binary_sensor:
+  # Bottom limit switch: +5 V -> 1.8 kΩ -> NC contact -> SENSE node: 2.7 kΩ pull-down + 100 nF (≈3.0 V = OK).
+  # The ESP reads the SENSE node directly, the 74HCT153 gets the signal through 2× 74HCT14 (Schmitt).
+  # pin HIGH = OK. Broken cable = LOW = "triggered" (fail-safe).
+  # GPIO33 is a free spare (Rev J: top limit switch removed).
+  - platform: gpio
+    id: limit_bottom
+    name: "Limit bottom"
+    pin:
+      number: GPIO32
+      mode: INPUT
+      inverted: true             # state true = triggered / cable broken
+    filters:
+      - delayed_off: 20ms        # trigger immediately, release with debounce
+  # ---- buttons in the front controller (NO to GND) over cable J8 ~1.5 m -----
+  # In the rear box: 100 nF to GND at the J8 connector + 1 kΩ in series, internal pull-up.
+  # RC (~45 kΩ × 100 nF ≈ 4.5 ms) + 30 ms debounce is enough even for a long cable.
+  # Unplugged J8 cable = lines high = "not pressed" (no phantom press).
+  # Arrows (Rev C.1, no STOP button), logic in buttons_logic.h (tests in test/sim_test.cpp):
+  #   during a move = STOP, hold = move (starts only after 150 ms),
+  #   ▲+▼ together for 3 s while stationary = FAULT ? clear fault : homing.
+  - platform: gpio
+    id: btn_up
+    pin: {number: GPIO16, mode: INPUT_PULLUP, inverted: true}
+    filters: [delayed_on: 30ms, delayed_off: 30ms]
+    on_press:
+      - lambda: |-
+          auto e = skarsta_btn::presets().press(0, millis());
+          if (e.action == skarsta_btn::PRESET_CANCEL) {
+            id(preset_act).execute((int) e.action, e.preset);
+            (void) skarsta_btn::arrows().press(+1, millis(), true);  // arm suppress; discard STOP
+            return;
+          }
+          id(arrow_act).execute((int) skarsta_btn::arrows().press(+1, millis(), skarsta::ctrl().busy()));
+    on_release:
+      - lambda: |-
+          auto &a = skarsta_btn::arrows();
+          id(arrow_act).execute((int) a.release(+1, millis()));
+          if (a.take_stuck_changed()) {
+            ESP_LOGW("skarsta", "Arrow stuck flags: up=%d down=%d", a.up_stuck(), a.down_stuck());
+            id(publish_status).execute();
+          }
+
+  - platform: gpio
+    id: btn_down
+    pin: {number: GPIO17, mode: INPUT_PULLUP, inverted: true}
+    filters: [delayed_on: 30ms, delayed_off: 30ms]
+    on_press:
+      - lambda: |-
+          auto e = skarsta_btn::presets().press(0, millis());
+          if (e.action == skarsta_btn::PRESET_CANCEL) {
+            id(preset_act).execute((int) e.action, e.preset);
+            (void) skarsta_btn::arrows().press(-1, millis(), true);  // arm suppress; discard STOP
+            return;
+          }
+          id(arrow_act).execute((int) skarsta_btn::arrows().press(-1, millis(), skarsta::ctrl().busy()));
+    on_release:
+      - lambda: |-
+          auto &a = skarsta_btn::arrows();
+          id(arrow_act).execute((int) a.release(-1, millis()));
+          if (a.take_stuck_changed()) {
+            ESP_LOGW("skarsta", "Arrow stuck flags: up=%d down=%d", a.up_stuck(), a.down_stuck());
+            id(publish_status).execute();
+          }
+
+  - platform: gpio
+    id: btn_p1
+    pin: {number: GPIO18, mode: INPUT_PULLUP, inverted: true}
+    filters: [delayed_on: 30ms, delayed_off: 30ms]
+    on_press:
+      - lambda: |-
+          auto e = skarsta_btn::presets().press(1, millis());
+          if (e.action == skarsta_btn::PRESET_CANCEL) {
+            id(btn_suppress) = true;
+            id(preset_act).execute((int) e.action, e.preset);
+            return;
+          }
+          if (skarsta::ctrl().busy()) {
+            skarsta_btn::presets().cancel_hold();
+            skarsta::ctrl().stop("Stopped (button)");
+            id(btn_suppress) = true;
+          }
+    on_release:
+      - lambda: |-
+          auto e = skarsta_btn::presets().release(1, millis(), skarsta::ctrl().busy());
+          if (e.action != skarsta_btn::PRESET_NONE) id(preset_act).execute((int) e.action, e.preset);
+      - delay: 100ms
+      - lambda: 'id(btn_suppress) = false;'
+    on_multi_click:
+      - timing: [ON for at least 2s]
+        then:
+          - script.execute: {id: save_preset, n: 1}
+
+  - platform: gpio
+    id: btn_p2
+    pin: {number: GPIO19, mode: INPUT_PULLUP, inverted: true}
+    filters: [delayed_on: 30ms, delayed_off: 30ms]
+    on_press:
+      - lambda: |-
+          auto e = skarsta_btn::presets().press(2, millis());
+          if (e.action == skarsta_btn::PRESET_CANCEL) {
+            id(btn_suppress) = true;
+            id(preset_act).execute((int) e.action, e.preset);
+            return;
+          }
+          if (skarsta::ctrl().busy()) {
+            skarsta_btn::presets().cancel_hold();
+            skarsta::ctrl().stop("Stopped (button)");
+            id(btn_suppress) = true;
+          }
+    on_release:
+      - lambda: |-
+          auto e = skarsta_btn::presets().release(2, millis(), skarsta::ctrl().busy());
+          if (e.action != skarsta_btn::PRESET_NONE) id(preset_act).execute((int) e.action, e.preset);
+      - delay: 100ms
+      - lambda: 'id(btn_suppress) = false;'
+    on_multi_click:
+      - timing: [ON for at least 2s]
+        then:
+          - script.execute: {id: save_preset, n: 2}
+
+  - platform: gpio
+    id: btn_p3
+    pin: {number: GPIO23, mode: INPUT_PULLUP, inverted: true}
+    filters: [delayed_on: 30ms, delayed_off: 30ms]
+    on_press:
+      - lambda: |-
+          auto e = skarsta_btn::presets().press(3, millis());
+          if (e.action == skarsta_btn::PRESET_CANCEL) {
+            id(btn_suppress) = true;
+            id(preset_act).execute((int) e.action, e.preset);
+            return;
+          }
+          if (skarsta::ctrl().busy()) {
+            skarsta_btn::presets().cancel_hold();
+            skarsta::ctrl().stop("Stopped (button)");
+            id(btn_suppress) = true;
+          }
+    on_release:
+      - lambda: |-
+          auto e = skarsta_btn::presets().release(3, millis(), skarsta::ctrl().busy());
+          if (e.action != skarsta_btn::PRESET_NONE) id(preset_act).execute((int) e.action, e.preset);
+      - delay: 100ms
+      - lambda: 'id(btn_suppress) = false;'
+    on_multi_click:
+      - timing: [ON for at least 2s]
+        then:
+          - script.execute: {id: save_preset, n: 3}
+
+  # GPIO4 (formerly the STOP button) = button backlight PWM since Rev C.2 (output section).
+
+# ----------------------------------------------------------------------------
+# HA controls
+# ----------------------------------------------------------------------------
+light:
+  - platform: monochromatic
+    id: backlight
+    name: "Button backlight"
+    icon: mdi:lightbulb-on-outline
+    output: backlight_req
+    restore_mode: RESTORE_DEFAULT_ON   # brightness and on/off both survive a restart
+    initial_state:                     # first boot (nothing stored): on, 60 %
+      state: true
+      brightness: 60%
+    default_transition_length: 500ms
+
+switch:
+  - platform: template
+    id: remote_allowed
+    name: "Remote moves allowed"
+    icon: mdi:remote
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+number:
+  - platform: template
+    id: preset1
+    name: "Preset 1 (sit)"
+    min_value: ${h_min}
+    max_value: ${h_max}
+    step: 0.5
+    unit_of_measurement: cm
+    optimistic: true
+    restore_value: true
+    initial_value: 72
+    entity_category: config
+  - platform: template
+    id: preset2
+    name: "Preset 2 (stand)"
+    min_value: ${h_min}
+    max_value: ${h_max}
+    step: 0.5
+    unit_of_measurement: cm
+    optimistic: true
+    restore_value: true
+    initial_value: 110
+    entity_category: config
+  - platform: template
+    id: preset3
+    name: "Preset 3"
+    min_value: ${h_min}
+    max_value: ${h_max}
+    step: 0.5
+    unit_of_measurement: cm
+    optimistic: true
+    restore_value: true
+    initial_value: 90
+    entity_category: config
+
+  - platform: template
+    id: target_height
+    name: "Desk target height"
+    icon: mdi:arrow-up-down
+    min_value: ${h_min}
+    max_value: ${h_max}
+    step: 0.5
+    unit_of_measurement: cm
+    mode: box
+    update_interval: 2s
+    lambda: 'return skarsta::ctrl().height_cm();'
+    set_action:
+      - lambda: |-
+          skarsta::ctrl().goto_cm(x, true, id(remote_allowed).state);
+          id(publish_status).execute();
+
+  # runtime tuning of the current limits (no reflash needed), stored in flash
+  - platform: template
+    id: n_i_limit_up
+    name: "Current limit up"
+    min_value: 0.5
+    max_value: 2.8
+    step: 0.05
+    unit_of_measurement: A
+    optimistic: true
+    restore_value: true
+    initial_value: ${i_limit_up}
+    entity_category: config
+    on_value:
+      - lambda: 'skarsta::ctrl().cfg.i_limit_up = x;'
+  - platform: template
+    id: n_i_limit_down
+    name: "Current limit down (collision)"
+    min_value: 0.3
+    max_value: 3.0
+    step: 0.05
+    unit_of_measurement: A
+    optimistic: true
+    restore_value: true
+    initial_value: ${i_limit_down}
+    entity_category: config
+    on_value:
+      - lambda: 'skarsta::ctrl().cfg.i_limit_down = x;'
+
+cover:
+  - platform: template
+    id: desk_cover
+    name: "Desk"
+    device_class: blind          # HA shows a position slider, open = up
+    has_position: true
+    lambda: |-
+      float p = (skarsta::ctrl().height_cm() - ${h_min}) / (${h_max} - ${h_min});
+      return std::max(0.0f, std::min(1.0f, p));
+    position_action:
+      - lambda: |-
+          skarsta::ctrl().goto_cm(${h_min} + pos * (${h_max} - ${h_min}), true, id(remote_allowed).state);
+          id(publish_status).execute();
+    open_action:
+      - lambda: 'skarsta::ctrl().goto_cm(${h_max}, true, id(remote_allowed).state); id(publish_status).execute();'
+    close_action:
+      - lambda: 'skarsta::ctrl().goto_cm(${h_min}, true, id(remote_allowed).state); id(publish_status).execute();'
+    stop_action:
+      - lambda: 'skarsta::ctrl().stop("Stop (HA)"); id(publish_status).execute();'
+    restore_mode: NO_RESTORE
+
+button:
+  - platform: template
+    name: "Go preset 1"
+    on_press: [script.execute: {id: go_preset, n: 1, remote: true}]
+  - platform: template
+    name: "Go preset 2"
+    on_press: [script.execute: {id: go_preset, n: 2, remote: true}]
+  - platform: template
+    name: "Go preset 3"
+    on_press: [script.execute: {id: go_preset, n: 3, remote: true}]
+  - platform: template
+    name: "Desk stop"
+    icon: mdi:stop
+    on_press:
+      - lambda: 'skarsta::ctrl().stop("Stop (HA)"); id(publish_status).execute();'
+  - platform: template
+    name: "Desk home"
+    icon: mdi:home-import-outline
+    on_press:
+      - lambda: |-
+          if (!skarsta::ctrl().cfg.allow_remote) { ESP_LOGW("skarsta", "Home rejected: stage < 4"); return; }
+          if (!id(remote_allowed).state) { ESP_LOGW("skarsta", "Home rejected: remote moves disabled"); return; }
+          skarsta::ctrl().home(); id(publish_status).execute();
+  - platform: template
+    name: "Clear fault"
+    icon: mdi:alert-remove
+    entity_category: config
+    on_press:
+      - lambda: |-
+          if (!skarsta::ctrl().cfg.allow_remote) { ESP_LOGW("skarsta", "Clear fault rejected: stage < 4"); return; }
+          if (!id(remote_allowed).state) { ESP_LOGW("skarsta", "Clear fault rejected: remote moves disabled"); return; }
+          skarsta::ctrl().clear_fault(); id(publish_status).execute();
+  - platform: template
+    name: "Invalidate position"
+    entity_category: config
+    on_press:
+      - lambda: |-
+          if (!skarsta::ctrl().cfg.allow_remote) { ESP_LOGW("skarsta", "Invalidate rejected: stage < 4"); return; }
+          if (!id(remote_allowed).state) { ESP_LOGW("skarsta", "Invalidate rejected: remote moves disabled"); return; }
+          skarsta::ctrl().invalidate_position("Position invalidated (manual crank?)"); id(publish_status).execute();
+  - platform: restart
+    name: "Restart"
+    entity_category: config
+
+text_sensor:
+  - platform: template
+    id: state_text
+    name: "Desk state"
+    icon: mdi:state-machine
+    update_interval: never
+  - platform: template
+    id: reason_text
+    name: "Desk status"
+    icon: mdi:information-outline
+    update_interval: never
+  - platform: template
+    id: stage_text_ha
+    name: "Build stage"
+    icon: mdi:hammer-wrench
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: |-
+      switch (${build_stage}) {
+        case 1: return std::string("1 – hold-to-move only (temporary wiring!)");
+        case 2: return std::string("2 – limit switch and homing, no presets");
+        case 3: return std::string("3 – current protection and presets, no moves from HA");
+        case 4: return std::string("4 – controller and Home Assistant");
+        default: return std::string("5 – done");
+      }
+  - platform: wifi_info
+    ip_address:
+      name: "IP"
+
+# ----------------------------------------------------------------------------
+# Scripts
+# ----------------------------------------------------------------------------
+script:
+  # Executes the action returned by buttons_logic.h (arrows).
+  - id: arrow_act
+    parameters: {a: int}
+    then:
+      - lambda: |-
+          auto &c = skarsta::ctrl();
+          switch (a) {
+            case skarsta_btn::STOP: c.stop("Stopped (button)"); break;
+            case skarsta_btn::JOG_UP: c.jog(+1); break;
+            case skarsta_btn::JOG_DOWN: c.jog(-1); break;
+            case skarsta_btn::JOG_RELEASE: c.jog_release(); break;
+            case skarsta_btn::CHORD:
+              if (c.state() == skarsta::FAULT) c.clear_fault();
+              else c.home();
+              break;
+            default: return;
+          }
+          id(publish_status).execute();
+
+  # A long press still saves through on_multi_click. A short valid press
+  # first opens a 400 ms window in which any button cancels the move.
+  - id: preset_act
+    parameters: {a: int, n: int}
+    then:
+      - lambda: |-
+          if (a == skarsta_btn::PRESET_PRESTART) {
+            float t = n == 1 ? id(preset1).state : n == 2 ? id(preset2).state : id(preset3).state;
+            ESP_LOGI("skarsta", "Preset pre-start: P%d %.1f cm", n, t);
+            if (!skarsta::ctrl().busy()) id(oled).update();
+          } else if (a == skarsta_btn::PRESET_START) {
+            if (!id(btn_suppress)) id(go_preset).execute(n, false);
+          } else if (a == skarsta_btn::PRESET_CANCEL) {
+            skarsta::ctrl().stop("Preset cancelled");
+            id(publish_status).execute();
+          }
+
+  - id: go_preset
+    parameters: {n: int, remote: bool}
+    then:
+      - lambda: |-
+          if (id(btn_suppress)) return;   // the press acted as STOP
+          float t = n == 1 ? id(preset1).state : n == 2 ? id(preset2).state : id(preset3).state;
+          skarsta::ctrl().goto_cm(t, remote, id(remote_allowed).state);
+          id(publish_status).execute();
+
+  - id: save_preset
+    parameters: {n: int}
+    then:
+      - lambda: |-
+          if (id(btn_suppress) || skarsta::ctrl().busy()) return;
+          if (!skarsta::ctrl().cfg.allow_targets) {
+            id(oled_note) = "Stage < 3: presets disabled";
+            id(oled_note_until) = millis() + 2000;
+            id(reason_text).publish_state(id(oled_note));
+            id(oled).update();
+            return;
+          }
+          if (!skarsta::ctrl().homed()) {
+            id(oled_note) = "Not homed - preset not saved";
+            id(oled_note_until) = millis() + 2000;
+            id(reason_text).publish_state(id(oled_note));
+            id(oled).update();
+            return;
+          }
+          float h = roundf(skarsta::ctrl().height_cm() * 2.0f) / 2.0f;   // step 0.5
+          auto *num = n == 1 ? id(preset1) : n == 2 ? id(preset2) : id(preset3);
+          auto call = num->make_call();
+          call.set_value(h);
+          call.perform();
+          char buf[40];
+          snprintf(buf, sizeof(buf), "Preset %d saved: %.1f cm", n, h);
+          id(oled_note) = buf;
+          id(oled_note_until) = millis() + 2000;
+          id(reason_text).publish_state(buf);
+          ESP_LOGI("skarsta", "%s", buf);
+          id(oled).update();
+
+  - id: publish_status
+    then:
+      - lambda: |-
+          auto &c = skarsta::ctrl();
+          int s = (int) c.state();
+          if (s != id(last_state)) {
+            id(last_state) = s;
+            id(state_text).publish_state(skarsta::state_name(c.state()));
+          }
+          auto &a = skarsta_btn::arrows();
+          const char *status = a.up_stuck() ? "Button ▲ stuck?"
+                             : a.down_stuck() ? "Button ▼ stuck?" : c.reason();
+          if (id(reason_text).state != status) id(reason_text).publish_state(status);
+
+# ----------------------------------------------------------------------------
+# Control loop 20 ms
+# ----------------------------------------------------------------------------
+interval:
+  # Arrows: delayed move start (150 ms), ▲+▼ for 3 s and stuck-button detection.
+  # The 400 ms pre-start window of the physical preset buttons also runs out here.
+  - interval: 20ms
+    then:
+      - lambda: |-
+          auto &a = skarsta_btn::arrows();
+          id(arrow_act).execute((int) a.tick(millis(), skarsta::ctrl().busy()));
+          if (a.take_stuck_changed()) {
+            ESP_LOGW("skarsta", "Arrow stuck flags: up=%d down=%d", a.up_stuck(), a.down_stuck());
+            id(publish_status).execute();
+          }
+          auto e = skarsta_btn::presets().tick(millis());
+          if (e.action != skarsta_btn::PRESET_NONE) id(preset_act).execute((int) e.action, e.preset);
+
+  # Button backlight (backlight_logic.h): stationary = brightness from HA, moving = 100 %,
+  # FAULT = blinks at 1 Hz even when switched off in HA, NOT_HOMED = slowly "breathes".
+  - interval: 20ms
+    then:
+      - lambda: |-
+          auto &c = skarsta::ctrl();
+          auto m = skarsta_bl::mode_of(c.state() == skarsta::FAULT, c.busy(), c.homed());
+          float v = skarsta_bl::level(m, id(backlight_user), millis());
+          auto &p = skarsta_btn::presets();
+          if (p.active())
+            v = p.flash_on(millis()) ? skarsta_bl::attention_on_level(id(backlight_user)) : 0.0f;
+          static float last = -1.0f;
+          if (v != last) { last = v; id(backlight_pwm).set_level(v); }
+
+  - interval: 20ms
+    then:
+      - lambda: |-
+          auto &c = skarsta::ctrl();
+          static bool init = false;
+          static ESPPreferenceObject pref;
+          static skarsta::Persist stored{};
+          static bool stored_known = false;
+          if (!init) {
+            auto &k = c.cfg;
+            k.counts_per_cm = ${counts_per_cm};
+            k.h_home = ${h_home};
+            k.h_min = ${h_min};
+            k.h_max = ${h_max};
+            k.duty_max = ${duty_max};
+            k.duty_min = ${duty_min};
+            k.duty_homing = ${duty_homing};
+            k.duty_unhomed = ${duty_unhomed};
+            k.duty_floor = ${duty_floor};
+            k.ramp_per_s = ${ramp_per_s};
+            k.decel_cm = ${decel_cm};
+            k.stop_early_cm = ${stop_early_cm};
+            k.backoff_cm = ${backoff_cm};
+            k.backoff_up_cm = ${backoff_up_cm};
+            k.bot_wrong_height_cm = ${bot_wrong_height_cm};
+            k.bot_release_max_cm = ${bot_release_max_cm};
+            k.backoff_max_ms = ${backoff_max_ms};
+            k.i_limit_up = id(n_i_limit_up).has_state() ? id(n_i_limit_up).state : ${i_limit_up};
+            k.i_limit_down = id(n_i_limit_down).has_state() ? id(n_i_limit_down).state : ${i_limit_down};
+            k.i_abs_max = ${i_abs_max};
+            k.i_min_coupled = ${i_min_coupled};
+            k.sensor_fresh_ms = ${ina_fresh_ms};
+            k.max_run_ms = ${max_run_ms};
+            k.homing_max_run_ms = ${homing_max_run_ms};
+            k.stall_window_ms = ${stall_window_ms};
+            skarsta::apply_psu_profile(k, skarsta::PSU_${psu_profile});
+            skarsta::apply_build_stage(k, ${build_stage});   // after everything else: it only restricts
+            skarsta_btn::presets().min_press_ms = ${preset_min_press_ms};
+            skarsta_btn::presets().prestart_ms = ${preset_prestart_ms};
+            ESP_LOGW("skarsta", "Build stage %d, PSU ${psu_profile}: v_bus_min %.1f V, i_supply_max %.2f A, duty_max %.2f",
+                     k.build_stage, k.v_bus_min, k.i_supply_max, k.duty_max);
+            pref = global_preferences->make_preference<skarsta::Persist>(0x534B4152UL);  // "SKAR"
+          }
+
+          skarsta::Inputs in;
+          in.now_ms = millis();
+          in.count = id(enc).get_count();
+          in.current_age_ms = id(ina_current_last_ms) ? in.now_ms - id(ina_current_last_ms) : in.now_ms;
+          in.bus_age_ms = id(ina_bus_last_ms) ? in.now_ms - id(ina_bus_last_ms) : in.now_ms;
+          bool current_fresh = id(ina_current).has_state() &&
+                               in.current_age_ms < c.cfg.sensor_fresh_ms &&
+                               !isnan(id(ina_current).get_raw_state());
+          bool bus_fresh = id(ina_bus).has_state() &&
+                           in.bus_age_ms < c.cfg.sensor_fresh_ms &&
+                           !isnan(id(ina_bus).get_raw_state());
+          in.current_a = current_fresh ? id(ina_current).get_raw_state() : NAN;
+          in.current_duty = current_fresh ? id(ina_current_duty) : NAN;
+          in.bus_v = bus_fresh ? id(ina_bus).get_raw_state() : NAN;
+          in.bot_ok = !id(limit_bottom).state;
+          in.engaged = true;
+
+          skarsta::Outputs o = c.step(in);
+          if (c.take_loop_stall()) {
+            static uint32_t last_stall_log = 0;
+            if (last_stall_log == 0 || in.now_ms - last_stall_log >= 10000) {
+              last_stall_log = in.now_ms;
+              ESP_LOGW("skarsta", "Loop stall detected (count=%u)", c.loop_stall_count());
+            }
+          }
+
+          if (!init) {
+            init = true;
+            skarsta::Persist p{};
+            bool loaded = pref.load(&p) && p.magic == 0x5A;
+            if (loaded) { stored = p; stored_known = true; }
+            if (!c.cfg.persist) {
+              // Stages 1-2 must destroy a position that could otherwise become
+              // trusted again after switching back to stage 3.
+              if (loaded && p.valid) {
+                p.valid = 0;
+                bool invalidated = pref.save(&p) && global_preferences->sync();
+                stored = p;  // also seeds the retry record if sync failed
+                if (invalidated) {
+                  ESP_LOGW("skarsta", "Stage %d: stale stored position invalidated", c.cfg.build_stage);
+                } else {
+                  ESP_LOGE("skarsta", "Failed to invalidate position record");
+                  c.fault("Flash write failed");
+                }
+              }
+              ESP_LOGW("skarsta", "Stage %d: position is not stored - height is relative", c.cfg.build_stage);
+            } else if (loaded && p.valid && c.state() != skarsta::FAULT && c.restore_position(p.pos_counts)) {
+              ESP_LOGI("skarsta", "Position restored: %.1f cm", c.height_cm());
+            } else {
+              ESP_LOGW("skarsta", "No valid stored position - homing required");
+            }
+            if (loaded && p.fault && c.state() != skarsta::FAULT)
+              c.restore_fault(p.fault_reason);
+            o = c.step(in);
+            c.announce_stage();   // stage 1–3: status "STAGE n - ..." (HA and OLED)
+          }
+
+          // ---- stop immediately: a zero duty must never wait for a (possibly
+          // blocking, sector-erasing) NVS write below ----
+          if (o.duty <= 0.0f) {
+            id(motor_pwm).set_level(0.0f);
+            id(motor_duty_applied) = 0.0f;
+          }
+
+          // ---- outputs: DIR first; persistence must be safe before nonzero PWM ----
+          if (o.dir > 0) id(motor_dir).turn_on();
+          else if (o.dir < 0) id(motor_dir).turn_off();
+
+          // Compose one record and one sync per transition. Save first, then
+          // invalidate, so a chained move remains invalid before nonzero PWM.
+          // Position writes are stage >=3; the FAULT flag is stage-independent.
+          bool want_save = c.take_save_request();
+          bool want_invalidate = c.take_invalidate_request();
+          bool want_fault = c.take_fault_persist_request();
+          skarsta::Persist desired = stored_known
+              ? stored : skarsta::Persist{c.pos_counts(), 0, 0x5A, 0, skarsta::FAULT_REASON_NONE};
+          bool write_record = false;
+          bool safety_write = false;
+          if (want_save && c.cfg.persist) {
+            desired.pos_counts = c.pos_counts();
+            desired.valid = c.homed() ? 1 : 0;
+            write_record = true;
+          }
+          if (want_invalidate && c.cfg.persist && (!stored_known || desired.valid)) {
+            desired.pos_counts = c.pos_counts();
+            desired.valid = 0;
+            write_record = true;
+            safety_write = true;
+          }
+          if (want_fault) {
+            desired.fault = c.state() == skarsta::FAULT ? 1 : 0;
+            desired.fault_reason = c.persisted_fault_reason();
+            write_record = true;
+            safety_write = true;
+          }
+          if (write_record) {
+            bool written = pref.save(&desired) && global_preferences->sync();
+            if (written) {
+              stored = desired;
+              stored_known = true;
+            } else {
+              // Keep the invalid form as the retry seed. A following FAULT
+              // transition must not accidentally rewrite the old valid bit.
+              if (want_invalidate) { stored = desired; stored_known = true; }
+              ESP_LOGE("skarsta", want_invalidate ? "Failed to invalidate position record"
+                                                   : "Failed to save position/fault record");
+              if (safety_write) {
+                c.fault("Flash write failed");
+                o = c.step(in);  // stale pre-fault output must never reach PWM
+              }
+            }
+          }
+          if (want_save && std::fabs(c.last_drift_cm()) > 1.0f)
+            ESP_LOGW("skarsta", "Re-home drift was %.2f cm - check counts_per_cm", c.last_drift_cm());
+
+          id(motor_pwm).set_level(o.duty);
+          id(motor_duty_applied) = o.duty;
+
+          // ---- status / telemetry ----
+          if (c.take_changed()) {
+            ESP_LOGI("skarsta", "%s: %s (h=%.1f cm)", skarsta::state_name(c.state()), c.reason(), c.height_cm());
+            id(publish_status).execute();
+          }
+          static uint32_t last_pub = 0;
+          uint32_t period = c.busy() ? 250 : 1000;
+          if (in.now_ms - last_pub >= period) {
+            last_pub = in.now_ms;
+            float h = roundf(c.height_cm() * 10.0f) / 10.0f;
+            if (!id(height_sensor).has_state() || id(height_sensor).state != h) id(height_sensor).publish_state(h);
+            float v = roundf(c.speed_cm_s() * 100.0f) / 100.0f;
+            if (!id(speed_sensor).has_state() || id(speed_sensor).state != v) id(speed_sensor).publish_state(v);
+          }
+          static uint32_t est_window_start = 0;
+          static uint32_t est_idle_pub = 0;
+          static float est_max = NAN;
+          float est = c.motor_current_a();
+          if (c.busy()) {
+            if (est_window_start == 0) { est_window_start = in.now_ms; est_max = est; }
+            else if (!isnan(est)) est_max = isnan(est_max) ? est : std::max(est_max, est);
+            if (in.now_ms - est_window_start >= 1000) {
+              if (!isnan(est_max)) id(motor_estimated_current).publish_state(est_max);
+              est_window_start = in.now_ms;
+              est_max = est;
+            }
+          } else {
+            est_window_start = 0;
+            est_max = NAN;
+            if (!isnan(est) && (est_idle_pub == 0 || in.now_ms - est_idle_pub >= 1000)) {
+              est_idle_pub = in.now_ms;
+              id(motor_estimated_current).publish_state(est);
+            }
+          }
+
+  # OLED: redraw only while stationary. A frame at 100 kHz blocks the main loop for ~0.1 s.
+  # Right after it a fresh INA226 sample is read, so a start after a button press
+  # does not see a stale current (stale guard ina_fresh_ms = 100 ms).
+  - interval: 250ms
+    then:
+      - if:
+          condition:
+            lambda: 'return !skarsta::ctrl().busy();'
+          then:
+            - component.update: oled
+            - component.update: ina
+
+  - interval: 1s
+    then:
+      - lambda: |-
+          // cover state for HA
+          auto &c = skarsta::ctrl();
+          auto op = c.dir() > 0 && c.moving() ? COVER_OPERATION_OPENING
+                  : c.dir() < 0 && c.moving() ? COVER_OPERATION_CLOSING : COVER_OPERATION_IDLE;
+          if (id(desk_cover).current_operation != op) {
+            id(desk_cover).current_operation = op;
+            id(desk_cover).publish_state();
+          }
+
+# ----------------------------------------------------------------------------
+# OLED
+# ----------------------------------------------------------------------------
+font:
+  - file: "gfonts://Roboto Condensed"
+    id: font_big
+    size: 30
+    glyphs: "0123456789.,- cm"
+  - file: "gfonts://Roboto Condensed"
+    id: font_small
+    size: 11
+
+display:
+  - platform: ssd1306_i2c
+    id: oled
+    i2c_id: bus_oled
+    model: "SSD1306 128x64"
+    address: 0x3C
+    # Redraws are driven by the "OLED" interval above: only while the desk is stationary (a frame blocks the loop for ~0.1 s).
+    update_interval: never
+    lambda: |-
+      auto &c = skarsta::ctrl();
+      if (!c.busy() && !id(oled_note).empty() &&
+          (int32_t) (id(oled_note_until) - millis()) > 0) {
+        size_t split = id(oled_note).size() > 20 ? id(oled_note).rfind(' ', 20) : std::string::npos;
+        if (split != std::string::npos) {
+          std::string first = id(oled_note).substr(0, split);
+          std::string second = id(oled_note).substr(split + 1);
+          it.printf(64, 14, id(font_small), TextAlign::TOP_CENTER, "%s", first.c_str());
+          it.printf(64, 32, id(font_small), TextAlign::TOP_CENTER, "%s", second.c_str());
+        } else {
+          it.printf(64, 23, id(font_small), TextAlign::TOP_CENTER, "%s", id(oled_note).c_str());
+        }
+        return;
+      }
+      int pn = skarsta_btn::presets().preview_preset();
+      if (pn) {
+        float t = pn == 1 ? id(preset1).state : pn == 2 ? id(preset2).state : id(preset3).state;
+        it.line(4, 31, 17, 31);
+        it.line(12, 26, 17, 31);
+        it.line(12, 36, 17, 31);
+        it.printf(23, 25, id(font_small), "P%d  %.1f cm", pn, t);
+        return;
+      }
+      if (c.homed()) it.printf(64, 2, id(font_big), TextAlign::TOP_CENTER, "%.1f cm", c.height_cm());
+      else it.print(64, 2, id(font_big), TextAlign::TOP_CENTER, "--.- cm");
+      it.print(0, 40, id(font_small), skarsta::state_name(c.state()));
+      if (id(ina_current).has_state() && !isnan(id(ina_current).get_raw_state()))
+        it.printf(127, 40, id(font_small), TextAlign::TOP_RIGHT, "%.2f A", id(ina_current).get_raw_state());
+      auto &a = skarsta_btn::arrows();
+      if (a.up_stuck()) it.print(0, 52, id(font_small), "Button UP stuck?");
+      else if (a.down_stuck()) it.print(0, 52, id(font_small), "Button DOWN stuck?");
+      else it.print(0, 52, id(font_small), c.reason());

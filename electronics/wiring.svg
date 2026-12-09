@@ -1,0 +1,534 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1900" viewBox="0 0 1800 1900" font-family="Helvetica, Arial, sans-serif">
+<title>SKARSTA motorization: wiring diagram</title>
+<rect width="1800" height="1900" fill="#fff"/>
+<text x="30" y="38" font-size="26" font-weight="bold" text-anchor="start" fill="#111">IKEA SKARSTA motorization: wiring diagram</text>
+<text x="30" y="62" font-size="13" font-weight="normal" text-anchor="start" fill="#444">Rev J 2026-10-14: wiring with bottom limit switch · signals are connected by NET NAME (same label = one wire) · the power path is drawn</text>
+<text x="30" y="80" font-size="13" font-weight="bold" text-anchor="start" fill="#1f4e79">Left in blue = FRONT, in the controller (buttons, OLED, main switch). Right = REAR BOX (everything else). Linked by cables J8 (signal) and J9 (switch).</text>
+<text x="30" y="104" font-size="18" font-weight="bold" text-anchor="start" fill="#d62728">1) Power path 20 V (VIN)</text>
+<rect x="30" y="120" width="185" height="105" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="40" y="142" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Laptop adapter 65 W</text>
+<text x="40" y="160" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">20 V / 3.25 A</text>
+<text x="40" y="175" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">EU plug into power strip</text>
+<text x="40" y="190" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">secure with strap / Velcro</text>
+<text x="40" y="205" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">cut off the DC plug</text>
+<text x="40" y="220" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">any 20 V / 65 W adapter</text>
+<rect x="240" y="120" width="140" height="105" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="250" y="142" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Fixed DC cable</text>
+<text x="250" y="160" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">via M12 gland (MGS-12)</text>
+<text x="250" y="175" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">both wires ferruled</text>
+<text x="250" y="190" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">mark + in red</text>
+<text x="250" y="205" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">insulate ID wire</text>
+<rect x="400" y="120" width="120" height="105" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="410" y="142" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Fuse T5A</text>
+<text x="410" y="160" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">5×20 mm T5A</text>
+<text x="410" y="175" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">fuse holder</text>
+<text x="410" y="190" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">first in the + branch</text>
+<rect x="548" y="120" width="160" height="105" rx="8" fill="#eaf2fb" stroke="#1f4e79" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="558" y="142" font-size="15" font-weight="bold" text-anchor="start" fill="#1f4e79">Cable J9 ⇄ switch</text>
+<text x="558" y="160" font-size="11.5" font-weight="normal" text-anchor="start" fill="#244">H05VV-F 2×0.75 ~1.5 m</text>
+<text x="558" y="175" font-size="11.5" font-weight="normal" text-anchor="start" fill="#244">out +VIN_F, back +VIN</text>
+<text x="558" y="190" font-size="11.5" font-weight="normal" text-anchor="start" fill="#244">switch under controller,</text>
+<text x="558" y="205" font-size="11.5" font-weight="normal" text-anchor="start" fill="#244">both poles in series</text>
+<text x="558" y="220" font-size="11.5" font-weight="normal" text-anchor="start" fill="#244">broken = OFF</text>
+<rect x="740" y="115" width="150" height="50" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="750" y="137" font-size="15" font-weight="bold" text-anchor="start" fill="#111">WAGO +VIN</text>
+<text x="750" y="155" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">221-415</text>
+<rect x="740" y="215" width="150" height="50" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="750" y="237" font-size="15" font-weight="bold" text-anchor="start" fill="#111">WAGO GND ★</text>
+<text x="750" y="255" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">star point</text>
+<rect x="548" y="245" width="160" height="82" rx="8" fill="#fdecec" stroke="#2b2f36" stroke-width="2"/>
+<text x="558" y="267" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Crowbar SB560</text>
+<text x="558" y="285" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">K (stripe) → +VIN_F</text>
+<text x="558" y="300" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">A → GND</text>
+<text x="558" y="315" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">normally off, 0 V drop</text>
+<path d="M215,150 L240,150" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M380,150 L400,150" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M520,150 L548,150" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M708,150 L720,150 L720,140 L740,140" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M215,200 L220,200 L220,245 L740,245" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M240,200 L225,200" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M628,225 L628,245" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M628,327 L720,327 L720,245 L740,245" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="925" y="100" width="150" height="150" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="935" y="122" font-size="15" font-weight="bold" text-anchor="start" fill="#111">External shunt</text>
+<text x="935" y="140" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">0.01 Ω · 3–5 W · 1 %</text>
+<text x="935" y="155" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">main current: 0.75 mm²</text>
+<text x="935" y="170" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">sense at body (Kelvin)</text>
+<text x="935" y="185" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">flat BPR, 8 mm leads</text>
+<text x="935" y="200" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">+VIN → resistor → VMOT</text>
+<rect x="1090" y="100" width="150" height="150" rx="8" fill="#eaf4ee" stroke="#2b2f36" stroke-width="2"/>
+<text x="1100" y="122" font-size="15" font-weight="bold" text-anchor="start" fill="#111">INA226</text>
+<text x="1100" y="140" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">R100 module unchanged</text>
+<text x="1100" y="155" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">R100 || 0.01 Ω</text>
+<text x="1100" y="170" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">result 0.00909 Ω</text>
+<text x="1100" y="185" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">VBS → IN− (load-side)</text>
+<text x="1100" y="200" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">I2C 0x40</text>
+<path d="M890,135 L925,135" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="898" y="128" font-size="12" font-weight="normal" text-anchor="start" fill="#111">+VIN</text>
+<path d="M1075,135 L1260,135" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="1080" y="128" font-size="12" font-weight="normal" text-anchor="start" fill="#111">VMOT</text>
+<path d="M950,205 L1105,205" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M1050,220 L1190,220" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="1260" y="100" width="220" height="150" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1270" y="122" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Cytron MD13S</text>
+<text x="1270" y="140" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">6–30 V, 13 A (30 A peak)</text>
+<text x="1270" y="155" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">VIH 3–5.5 V, PWM ≤ 20 kHz</text>
+<text x="1270" y="170" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">PWM=L → A=B=L (brake)</text>
+<text x="1270" y="185" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">no built-in pull-downs</text>
+<text x="1270" y="200" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">logic pins: see nets below</text>
+<text x="1090" y="266" font-size="11.5" font-weight="bold" text-anchor="start" fill="#111">Two thin wires to IN+/IN−. VBS stays on IN−.</text>
+<path d="M890,245 L1240,245 L1240,170 L1260,170" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="1268" y="180" font-size="1" font-weight="normal" text-anchor="start" fill="#111"></text>
+<rect x="1560" y="100" width="210" height="150" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1570" y="122" font-size="15" font-weight="bold" text-anchor="start" fill="#111">Motor CHR-GM37</text>
+<text x="1570" y="140" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">24 V 1:150 · ~83 rpm</text>
+<text x="1570" y="155" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">stall ~22 A [J] → FW limit</text>
+<text x="1570" y="170" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">100 nF/100 V at terminals</text>
+<text x="1570" y="185" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">+ ferrite clip on cable</text>
+<text x="1570" y="200" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">cable H05VV-F 2×0.75 mm²</text>
+<path d="M1480,200 L1560,200" stroke="#8c564b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M1480,225 L1560,225" stroke="#8c564b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="1488" y="194" font-size="11.5" font-weight="normal" text-anchor="start" fill="#111">OUT A → M+</text>
+<text x="1488" y="242" font-size="11.5" font-weight="normal" text-anchor="start" fill="#111">OUT B → M−</text>
+<rect x="960" y="290" width="230" height="95" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="970" y="312" font-size="15" font-weight="bold" text-anchor="start" fill="#111">LM2596 (4–40 V)</text>
+<text x="970" y="330" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">SET 5.0 V before connecting ESP!</text>
+<text x="970" y="345" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">HOLDUP after diode: 470 µF/35 V</text>
+<text x="970" y="360" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">holds only tens of ms [J]</text>
+<path d="M890,150 L920,150 L920,255" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="912,258 928,258 920,274" fill="#d62728"/>
+<line x1="911" y1="278" x2="929" y2="278" stroke="#d62728" stroke-width="2.5"/>
+<path d="M920,282 L920,320 L960,320" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="842" y="273" font-size="11.5" font-weight="normal" text-anchor="start" fill="#111">1N5819</text>
+<path d="M920,300 L945,300 L945,326" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<line x1="934" y1="328" x2="956" y2="328" stroke="#111" stroke-width="2.2"/>
+<line x1="934" y1="336" x2="956" y2="336" stroke="#111" stroke-width="2.2"/>
+<path d="M945,338 L945,360" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="930" y="356" font-size="10.5" font-weight="normal" text-anchor="end" fill="#111">470 µF/35 V</text>
+<path d="M890,255 L905,255 L905,360 L960,360" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M1190,320 L1230,320" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1230,320 1238,310 1272.6,310 1272.6,330 1238,330" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1242" y="324.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<path d="M1190,360 L1230,360" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1230,360 1238,350 1272.6,350 1272.6,370 1238,370" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1242" y="364.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1330" y="330" font-size="12" font-weight="normal" text-anchor="start" fill="#111">Single bond: WAGO GND ★ → LM2596/ESP/logic branch</text>
+<text x="1330" y="348" font-size="12" font-weight="normal" text-anchor="start" fill="#111">and a separate power branch → MD13S VIN−.</text>
+<text x="1330" y="366" font-size="12" font-weight="normal" text-anchor="start" fill="#111">MD13S Grove GND = NC (internally on VIN−), no parallel path.</text>
+<text x="540" y="412" font-size="18" font-weight="bold" text-anchor="start" fill="#1f77b4">2) Logic 3.3 V / 5 V</text>
+<rect x="650" y="460" width="320" height="478" rx="8" fill="#eaf4ee" stroke="#2b2f36" stroke-width="2"/>
+<text x="662" y="482" font-size="16" font-weight="bold" text-anchor="start" fill="#111">ESP32-DevKitC 38p WROOM-32</text>
+<text x="662" y="500" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">in female headers on the main board</text>
+<text x="662" y="516" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">UNUSED: 0,2,5,12,15 strap · 1,3 UART · 6–11 flash</text>
+<text x="660" y="546" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">5V (VIN)</text>
+<path d="M650,542 L610,542" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="610,542 602,532 567.4,532 567.4,552 602,552" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="571.4" y="546.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<text x="660" y="568" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GND</text>
+<path d="M650,564 L610,564" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="610,564 602,554 567.4,554 567.4,574 602,574" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="571.4" y="568.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="660" y="590" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">3V3 out</text>
+<path d="M650,586 L610,586" stroke="#9467bd" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<polygon points="610,586 602,576 559.2,576 559.2,596 602,596" fill="#fff" stroke="#9467bd" stroke-width="1.6"/>
+<text x="563.2" y="590.5" font-size="12" font-weight="bold" text-anchor="start" fill="#9467bd">+3V3</text>
+<text x="660" y="612" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111"></text>
+<text x="660" y="634" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO16</text>
+<path d="M650,630 L610,630" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,630 602,620 542.8,620 542.8,640 602,640" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="546.8" y="634.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_UP</text>
+<text x="660" y="656" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO17</text>
+<path d="M650,652 L610,652" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,652 602,642 526.4,642 526.4,662 602,662" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="530.4" y="656.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_DOWN</text>
+<text x="660" y="678" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO18</text>
+<path d="M650,674 L610,674" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,674 602,664 542.8,664 542.8,684 602,684" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="546.8" y="678.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P1</text>
+<text x="660" y="700" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO19</text>
+<path d="M650,696 L610,696" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,696 602,686 542.8,686 542.8,706 602,706" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="546.8" y="700.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P2</text>
+<text x="660" y="722" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO23</text>
+<path d="M650,718 L610,718" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,718 602,708 542.8,708 542.8,728 602,728" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="546.8" y="722.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P3</text>
+<text x="660" y="744" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO4 (LEDC 1 kHz) backlight</text>
+<path d="M650,740 L610,740" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,740 602,730 542.8,730 542.8,750 602,750" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="546.8" y="744.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BL_PWM</text>
+<text x="660" y="766" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111"></text>
+<text x="660" y="788" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO21 SDA (INA226)</text>
+<path d="M650,784 L610,784" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,784 602,774 567.4,774 567.4,794 602,794" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="571.4" y="788.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">SDA</text>
+<text x="660" y="810" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO22 SCL (INA226)</text>
+<path d="M650,806 L610,806" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,806 602,796 567.4,796 567.4,816 602,816" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="571.4" y="810.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">SCL</text>
+<text x="660" y="832" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO27 SDA (OLED)</text>
+<path d="M650,828 L610,828" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,828 602,818 526.4,818 526.4,838 602,838" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="530.4" y="832.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">OLED_SDA</text>
+<text x="660" y="854" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO13 SCL (OLED)</text>
+<path d="M650,850 L610,850" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,850 602,840 526.4,840 526.4,860 602,860" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="530.4" y="854.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">OLED_SCL</text>
+<text x="660" y="876" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111"></text>
+<text x="660" y="898" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO36 (in-only)</text>
+<path d="M650,894 L610,894" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="610,894 602,884 551.0,884 551.0,904 602,904" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="555.0" y="898.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">free</text>
+<text x="660" y="920" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GPIO39 (in-only)</text>
+<path d="M650,916 L610,916" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="610,916 602,906 534.6,906 534.6,926 602,926" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="538.6" y="920.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">spare</text>
+<text x="960" y="546" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO25 (LEDC 20 kHz)</text>
+<path d="M970,542 L1010,542" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,542 1018,532 1085.4,532 1085.4,552 1018,552" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1022" y="546.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">PWM_ESP</text>
+<text x="960" y="568" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO26</text>
+<path d="M970,564 L1010,564" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,564 1018,554 1052.6,554 1052.6,574 1018,574" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1022" y="568.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">DIR</text>
+<text x="960" y="590" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111"></text>
+<text x="960" y="612" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO34 (in-only)</text>
+<path d="M970,608 L1010,608" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,608 1018,598 1069.0,598 1069.0,618 1018,618" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1022" y="612.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">ENC_A</text>
+<text x="960" y="634" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO35 (in-only)</text>
+<path d="M970,630 L1010,630" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,630 1018,620 1069.0,620 1069.0,640 1018,640" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1022" y="634.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">ENC_B</text>
+<text x="960" y="656" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111"></text>
+<text x="960" y="678" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO32</text>
+<path d="M970,674 L1010,674" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,674 1018,664 1101.8,664 1101.8,684 1018,684" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1022" y="678.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BOT_SENSE</text>
+<text x="960" y="700" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO33</text>
+<path d="M970,696 L1010,696" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,696 1018,686 1069.0,686 1069.0,706 1018,706" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="1022" y="700.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">free</text>
+<text x="960" y="722" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111"></text>
+<text x="960" y="744" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GPIO14</text>
+<path d="M970,740 L1010,740" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="1010,740 1018,730 1069.0,730 1069.0,750 1018,750" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="1022" y="744.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">free</text>
+<text x="650" y="954" font-size="12" font-weight="bold" text-anchor="start" fill="#b00020">PWM_ESP and DIR: 10k pull-down to GND (motor off at boot/reset).</text>
+<text x="650" y="970" font-size="12" font-weight="bold" text-anchor="start" fill="#b00020">ESP VOH min 2.64 V &lt; VIH MD13S 3 V → feed MD13S only via 74HCT153.</text>
+<rect x="1240" y="460" width="250" height="268" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="1252" y="482" font-size="16" font-weight="bold" text-anchor="start" fill="#111">HW interlock 74HCT153</text>
+<text x="1252" y="500" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">1Y = PWM · (DIR ? +5V : BOT_OK_5V)</text>
+<text x="1252" y="516" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">2Y = DIR (buffer 3.3 → 5 V)</text>
+<text x="1252" y="532" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">HCT: VIH 2.0 V, output 5 V</text>
+<text x="1252" y="548" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">100 nF at VCC</text>
+<text x="1250" y="578" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">14  S0</text>
+<path d="M1240,574 L1200,574" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,574 1192,564 1157.4,564 1157.4,584 1192,584" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1161.4" y="578.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">DIR</text>
+<text x="1250" y="600" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">2  S1</text>
+<path d="M1240,596 L1200,596" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,596 1192,586 1124.6,586 1124.6,606 1192,606" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1128.6" y="600.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">PWM_ESP</text>
+<text x="1250" y="622" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">6  1I0</text>
+<path d="M1240,618 L1200,618" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,618 1192,608 1157.4,608 1157.4,628 1192,628" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1161.4" y="622.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1250" y="644" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">5  1I1</text>
+<path d="M1240,640 L1200,640" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,640 1192,630 1157.4,630 1157.4,650 1192,650" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1161.4" y="644.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1250" y="666" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">4  1I2</text>
+<path d="M1240,662 L1200,662" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,662 1192,652 1108.2,652 1108.2,672 1192,672" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1112.2" y="666.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BOT_OK_5V</text>
+<text x="1250" y="688" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">3  1I3</text>
+<path d="M1240,684 L1200,684" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,684 1192,674 1157.4,674 1157.4,694 1192,694" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1161.4" y="688.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<text x="1250" y="710" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">1  1E̅</text>
+<path d="M1240,706 L1200,706" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,706 1192,696 1157.4,696 1157.4,716 1192,716" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1161.4" y="710.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1480" y="578" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">7  1Y</text>
+<path d="M1490,574 L1530,574" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,574 1538,564 1605.4,564 1605.4,584 1538,584" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1542" y="578.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">PWM_DRV</text>
+<text x="1480" y="600" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">9  2Y</text>
+<path d="M1490,596 L1530,596" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,596 1538,586 1605.4,586 1605.4,606 1538,606" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1542" y="600.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">DIR_DRV</text>
+<text x="1480" y="622" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">16  VCC</text>
+<path d="M1490,618 L1530,618" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,618 1538,608 1572.6,608 1572.6,628 1538,628" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1542" y="622.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<text x="1480" y="644" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">8  GND</text>
+<path d="M1490,640 L1530,640" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,640 1538,630 1572.6,630 1572.6,650 1538,650" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1542" y="644.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1480" y="666" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">15  2E̅</text>
+<path d="M1490,662 L1530,662" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,662 1538,652 1572.6,652 1572.6,672 1538,672" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1542" y="666.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1480" y="688" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">10  2I0, 12  2I2</text>
+<path d="M1490,684 L1530,684" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,684 1538,674 1572.6,674 1572.6,694 1538,694" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1542" y="688.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1480" y="710" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">11  2I1, 13  2I3</text>
+<path d="M1490,706 L1530,706" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1530,706 1538,696 1572.6,696 1572.6,716 1538,716" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1542" y="710.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<text x="1240" y="751" font-size="12" font-weight="normal" text-anchor="start" fill="#111">Truth table: PWM=0 → 1Y=0 · DIR=1 (up) → PWM always passes</text>
+<text x="1240" y="767" font-size="12" font-weight="normal" text-anchor="start" fill="#111">        DIR=0 (down) → PWM·BOT_OK_5V</text>
+<text x="1240" y="785" font-size="12" font-weight="bold" text-anchor="start" fill="#111">→ HW interlock blocks down only if bottom limit switch is open.</text>
+<rect x="1240" y="800" width="250" height="148" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1252" y="822" font-size="16" font-weight="bold" text-anchor="start" fill="#111">MD13S: logic connector</text>
+<text x="1252" y="840" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">do not wire Grove GND</text>
+<text x="1252" y="856" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">internally tied to VIN−</text>
+<text x="1250" y="886" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">PWM</text>
+<path d="M1240,882 L1200,882" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,882 1192,872 1124.6,872 1124.6,892 1192,892" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1128.6" y="886.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">PWM_DRV</text>
+<text x="1250" y="908" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">DIR</text>
+<path d="M1240,904 L1200,904" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,904 1192,894 1124.6,894 1124.6,914 1192,914" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1128.6" y="908.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">DIR_DRV</text>
+<text x="1250" y="930" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GND</text>
+<path d="M1240,926 L1200,926" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,926 1192,916 1173.8,916 1173.8,936 1192,936" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="1177.8" y="930.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">—</text>
+<rect x="1240" y="970" width="250" height="130" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1252" y="992" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Bottom limit bias + RC</text>
+<text x="1252" y="1010" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">+5V → 1k8 → BOT_FEED</text>
+<text x="1252" y="1026" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">BOT_SENSE: 2k7 → GND + 100 nF → GND</text>
+<text x="1252" y="1042" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">closed: 3.0 V, worst 2.736–3.275 V</text>
+<text x="1252" y="1058" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">I_contact,min = 1.005 mA</text>
+<text x="1252" y="1074" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">nets: BOT_FEED + BOT_SENSE</text>
+<rect x="900" y="1000" width="280" height="146" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="912" y="1022" font-size="16" font-weight="bold" text-anchor="start" fill="#111">74HCT14 Schmitt (2/6 gates)</text>
+<text x="912" y="1040" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">BOT: 3A(5)→3Y(6)→4A(9)</text>
+<text x="912" y="1056" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">→4Y(8)=BOT_OK_5V</text>
+<text x="912" y="1072" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">VCC(14)=+5V · GND(7) · 100 nF</text>
+<text x="912" y="1088" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">unused 1A/2A/5A/6A→GND · outputs NC</text>
+<text x="912" y="1104" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">5V output only to HCT153</text>
+<text x="912" y="1120" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">never to ESP32</text>
+<rect x="1240" y="1170" width="250" height="186" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1252" y="1192" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Motor encoder (6pin XH)</text>
+<text x="1252" y="1210" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">AB Hall, 3.3–5 V → supply 3.3 V!</text>
+<text x="1252" y="1226" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">17 PPR (11?): verify with a scope</text>
+<text x="1252" y="1242" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">wire colors: MEASURE first</text>
+<text x="1250" y="1272" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">VCC 3.3 V</text>
+<path d="M1240,1268 L1200,1268" stroke="#9467bd" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,1268 1192,1258 1149.2,1258 1149.2,1278 1192,1278" fill="#fff" stroke="#9467bd" stroke-width="1.6"/>
+<text x="1153.2" y="1272.5" font-size="12" font-weight="bold" text-anchor="start" fill="#9467bd">+3V3</text>
+<text x="1250" y="1294" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GND</text>
+<path d="M1240,1290 L1200,1290" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,1290 1192,1280 1157.4,1280 1157.4,1300 1192,1300" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1161.4" y="1294.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1250" y="1316" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">A</text>
+<path d="M1240,1312 L1200,1312" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,1312 1192,1302 1141.0,1302 1141.0,1322 1192,1322" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1145.0" y="1316.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">ENC_A</text>
+<text x="1250" y="1338" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">B</text>
+<path d="M1240,1334 L1200,1334" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1200,1334 1192,1324 1141.0,1324 1141.0,1344 1192,1344" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1145.0" y="1338.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">ENC_B</text>
+<text x="1240" y="1370" font-size="12" font-weight="bold" text-anchor="start" fill="#111">Cable: shielded 4×0.2, shield to GND ONLY in the rear box.</text>
+<text x="1240" y="1388" font-size="12" font-weight="normal" text-anchor="start" fill="#111">At ESP: A, B → 4k7 pull-up to +3V3, 100 Ω series + 1 nF to GND.</text>
+<text x="1240" y="1406" font-size="12" font-weight="normal" text-anchor="start" fill="#111">GPIO34/35 have no internal pull-up → external ones required.</text>
+<rect x="1590" y="1180" width="200" height="148" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="1602" y="1202" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Bottom limit (home)</text>
+<text x="1602" y="1220" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">Omron D2F-01L2 (gold contacts)</text>
+<text x="1602" y="1236" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">NC opens when hit</text>
+<text x="1600" y="1266" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">COM</text>
+<path d="M1590,1262 L1556,1262" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1556,1262 1548,1252 1472.4,1252 1472.4,1272 1548,1272" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1476.4" y="1266.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">BOT_FEED</text>
+<text x="1600" y="1288" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">NC</text>
+<path d="M1590,1284 L1556,1284" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1556,1284 1548,1274 1464.2,1274 1464.2,1294 1548,1294" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1468.2" y="1288.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BOT_SENSE</text>
+<text x="1600" y="1310" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">NO</text>
+<path d="M1590,1306 L1556,1306" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<polygon points="1556,1306 1548,1296 1529.8,1296 1529.8,1316 1548,1316" fill="#fff" stroke="#aaaaaa" stroke-width="1.6"/>
+<text x="1533.8" y="1310.5" font-size="12" font-weight="bold" text-anchor="start" fill="#aaaaaa">—</text>
+<rect x="650" y="1000" width="200" height="170" rx="8" fill="#eaf4ee" stroke="#2b2f36" stroke-width="2"/>
+<text x="662" y="1022" font-size="16" font-weight="bold" text-anchor="start" fill="#111">INA226: logic</text>
+<text x="662" y="1040" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">address 0x40, bus 1 (400 kHz)</text>
+<text x="662" y="1056" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">ALERT not connected (spare)</text>
+<text x="660" y="1086" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">VCC</text>
+<path d="M650,1082 L610,1082" stroke="#9467bd" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<polygon points="610,1082 602,1072 559.2,1072 559.2,1092 602,1092" fill="#fff" stroke="#9467bd" stroke-width="1.6"/>
+<text x="563.2" y="1086.5" font-size="12" font-weight="bold" text-anchor="start" fill="#9467bd">+3V3</text>
+<text x="660" y="1108" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">GND</text>
+<path d="M650,1104 L610,1104" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="610,1104 602,1094 567.4,1094 567.4,1114 602,1114" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="571.4" y="1108.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="660" y="1130" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">SDA</text>
+<path d="M650,1126 L610,1126" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,1126 602,1116 567.4,1116 567.4,1136 602,1136" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="571.4" y="1130.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">SDA</text>
+<text x="660" y="1152" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">SCL</text>
+<path d="M650,1148 L610,1148" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="610,1148 602,1138 567.4,1138 567.4,1158 602,1158" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="571.4" y="1152.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">SCL</text>
+<rect x="20" y="420" width="450" height="1150" rx="12" fill="#f5f9fe" stroke="#1f4e79" stroke-width="2" stroke-dasharray="9 5"/>
+<text x="36" y="446" font-size="18" font-weight="bold" text-anchor="start" fill="#1f4e79">FRONT: CONTROLLER</text>
+<text x="36" y="464" font-size="12" font-weight="normal" text-anchor="start" fill="#1f4e79">printed case under desktop front edge, right</text>
+<rect x="40" y="480" width="250" height="274" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="52" y="502" font-size="16" font-weight="bold" text-anchor="start" fill="#111">5× button 16 mm NO + LED</text>
+<text x="52" y="520" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">▲ ▼ 1 2 3 laser, LED 3–6 V, NO+C, NC free</text>
+<text x="52" y="536" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">via J8B: 100 nF at J8B + 1 kΩ series</text>
+<text x="52" y="552" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">(in rear box) · body → GND</text>
+<text x="280" y="582" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">UP</text>
+<path d="M290,578 L330,578" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,578 338,568 397.2,568 397.2,588 338,588" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="582.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_UP</text>
+<text x="280" y="604" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">DOWN</text>
+<path d="M290,600 L330,600" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,600 338,590 413.6,590 413.6,610 338,610" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="604.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_DOWN</text>
+<text x="280" y="626" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">P1</text>
+<path d="M290,622 L330,622" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,622 338,612 397.2,612 397.2,632 338,632" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="626.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P1</text>
+<text x="280" y="648" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">P2</text>
+<path d="M290,644 L330,644" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,644 338,634 397.2,634 397.2,654 338,654" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="648.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P2</text>
+<text x="280" y="670" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">P3</text>
+<path d="M290,666 L330,666" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,666 338,656 397.2,656 397.2,676 338,676" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="670.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BTN_P3</text>
+<text x="280" y="692" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">common (C)</text>
+<path d="M290,688 L330,688" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="330,688 338,678 372.6,678 372.6,698 338,698" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="342" y="692.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="280" y="714" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">LED+ (all 5)</text>
+<path d="M290,710 L330,710" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="330,710 338,700 389.0,700 389.0,720 338,720" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="342" y="714.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">LED_A</text>
+<text x="280" y="736" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">LED− (all 5)</text>
+<path d="M290,732 L330,732" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,732 338,722 389.0,722 389.0,742 338,742" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="342" y="736.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">LED_K</text>
+<text x="40" y="790" font-size="12" font-weight="normal" text-anchor="start" fill="#111">P1–P3: tap = go · hold 2 s = save height</text>
+<text x="40" y="806" font-size="12" font-weight="normal" text-anchor="start" fill="#111">▲+▼ both 3 s (desk stopped) = clear FAULT / homing</text>
+<text x="40" y="822" font-size="12" font-weight="normal" text-anchor="start" fill="#111">Backlight: idle = HA level · moving 100 % · FAULT blinks</text>
+<rect x="40" y="840" width="250" height="202" rx="8" fill="#f4f6f8" stroke="#2b2f36" stroke-width="2"/>
+<text x="52" y="862" font-size="16" font-weight="bold" text-anchor="start" fill="#111">OLED SSD1306 0.96"</text>
+<text x="52" y="880" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">address 0x3C, SEPARATE bus 2</text>
+<text x="52" y="896" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">GPIO27/13, 100 kHz, 2k2 at ESP</text>
+<text x="52" y="912" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">supply +3V3 via 10 Ω (= +3V3_F)</text>
+<text x="52" y="928" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">redrawn only while desk is stopped</text>
+<text x="280" y="958" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">VCC</text>
+<path d="M290,954 L330,954" stroke="#9467bd" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<polygon points="330,954 338,944 397.2,944 397.2,964 338,964" fill="#fff" stroke="#9467bd" stroke-width="1.6"/>
+<text x="342" y="958.5" font-size="12" font-weight="bold" text-anchor="start" fill="#9467bd">+3V3_F</text>
+<text x="280" y="980" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">GND</text>
+<path d="M290,976 L330,976" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="330,976 338,966 372.6,966 372.6,986 338,986" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="342" y="980.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="280" y="1002" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">SDA</text>
+<path d="M290,998 L330,998" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,998 338,988 413.6,988 413.6,1008 338,1008" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="342" y="1002.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">OLED_SDA</text>
+<text x="280" y="1024" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">SCL</text>
+<path d="M290,1020 L330,1020" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="330,1020 338,1010 413.6,1010 413.6,1030 338,1030" fill="#fff" stroke="#17becf" stroke-width="1.6"/>
+<text x="342" y="1024.5" font-size="12" font-weight="bold" text-anchor="start" fill="#17becf">OLED_SCL</text>
+<rect x="40" y="1060" width="250" height="174" rx="8" fill="#fdecec" stroke="#2b2f36" stroke-width="2"/>
+<text x="52" y="1082" font-size="16" font-weight="bold" text-anchor="start" fill="#111">DPST main switch</text>
+<text x="52" y="1100" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">≥ 28 V DC / ≥ 5 A, on rear/bottom</text>
+<text x="52" y="1116" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">side of controller (find by touch)</text>
+<text x="52" y="1132" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">jumper 1b→2a: both poles in SERIES in VIN</text>
+<text x="52" y="1148" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">= overnight off + EMERGENCY STOP</text>
+<text x="52" y="1164" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">cable J9 broken = off</text>
+<text x="280" y="1194" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">pole 1 input</text>
+<path d="M290,1190 L330,1190" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="330,1190 338,1180 397.2,1180 397.2,1200 338,1200" fill="#fff" stroke="#d62728" stroke-width="1.6"/>
+<text x="342" y="1194.5" font-size="12" font-weight="bold" text-anchor="start" fill="#d62728">+VIN_F</text>
+<text x="280" y="1216" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">pole 2 output</text>
+<path d="M290,1212 L330,1212" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polygon points="330,1212 338,1202 380.8,1202 380.8,1222 338,1222" fill="#fff" stroke="#d62728" stroke-width="1.6"/>
+<text x="342" y="1216.5" font-size="12" font-weight="bold" text-anchor="start" fill="#d62728">+VIN</text>
+<rect x="40" y="1262" width="442" height="194" rx="8" fill="#eaf2fb" stroke="#2b2f36" stroke-width="2"/>
+<text x="52" y="1284" font-size="16" font-weight="bold" text-anchor="start" fill="#111">J8A/J8B: signal cables to the rear box</text>
+<text x="52" y="1302" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">shielded 4-core → J8A 4P · shielded 8-core → J8B 8P · ~1.5 m · 1:1</text>
+<text x="52" y="1318" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">both ends: connector + 15 cm lead → soldered joint + heat-shrink</text>
+<text x="52" y="1334" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">J8A: 1 GND · 2 OLED_SDA · 3 OLED_SCL · 4 +3V3_F</text>
+<text x="52" y="1350" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">J8B: 1 GND · 2 UP · 3 DOWN · 4 P1 · 5 P2 · 6 P3 · 7 LED− · 8 LED+</text>
+<text x="52" y="1366" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">shield to GND only in rear box (SH8)</text>
+<text x="52" y="1382" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">LED+ (5 V after PTC) only to LED anodes, at J8B edge,</text>
+<text x="52" y="1398" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">rest are 3.3V signals. J8 unplugged: buttons + OLED dead,</text>
+<text x="52" y="1414" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">control + protections still run. Switch has own cable J9</text>
+<text x="52" y="1430" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">route ≥ 10 cm from motor cable, cross at 90°</text>
+<rect x="478" y="560" width="26" height="700" rx="13" fill="#7d8793" opacity="0.28"/>
+<text transform="rotate(-90 496 910)" x="496" y="910" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f4e79">cable J8 (4 + 8-core) ⇄  ·  cable J9 (2×0.75) ⇄</text>
+<rect x="520" y="420" width="1276" height="1150" rx="12" fill="none" stroke="#2b2f36" stroke-width="1.6" stroke-dasharray="9 5"/>
+<text x="1764" y="446" font-size="16" font-weight="bold" text-anchor="end" fill="#2b2f36">REAR BOX 200×120×55 IP67 (under desktop at rear edge, right)</text>
+<rect x="1330" y="1418" width="260" height="126" rx="8" fill="#fff6e5" stroke="#2b2f36" stroke-width="2"/>
+<text x="1342" y="1440" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Backlight: BC337-40 low-side</text>
+<text x="1342" y="1458" font-size="11.5" font-weight="normal" text-anchor="start" fill="#444">10k GPIO4→GND · PTC 0.2 A</text>
+<text x="1340" y="1488" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">PTC ← +5V</text>
+<path d="M1330,1484 L1290,1484" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1290,1484 1282,1474 1247.4,1474 1247.4,1494 1282,1494" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1251.4" y="1488.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">+5V</text>
+<text x="1340" y="1508" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">B ← 1 kΩ ← GPIO4</text>
+<path d="M1330,1504 L1290,1504" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1290,1504 1282,1494 1222.8,1494 1222.8,1514 1282,1514" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1226.8" y="1508.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">BL_PWM</text>
+<text x="1340" y="1528" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">E</text>
+<path d="M1330,1524 L1290,1524" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1290,1524 1282,1514 1247.4,1514 1247.4,1534 1282,1534" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+<text x="1251.4" y="1528.5" font-size="12" font-weight="bold" text-anchor="start" fill="#111111">GND</text>
+<text x="1580" y="1488" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">PTC → J8B pin 8</text>
+<path d="M1590,1484 L1630,1484" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<polygon points="1630,1484 1638,1474 1689.0,1474 1689.0,1494 1638,1494" fill="#fff" stroke="#ff7f0e" stroke-width="1.6"/>
+<text x="1642" y="1488.5" font-size="12" font-weight="bold" text-anchor="start" fill="#ff7f0e">LED_A</text>
+<text x="1580" y="1508" font-size="12.5" font-weight="normal" text-anchor="end" fill="#111">C → J8B pin 7</text>
+<path d="M1590,1504 L1630,1504" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polygon points="1630,1504 1638,1494 1689.0,1494 1689.0,1514 1638,1514" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="1642" y="1508.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">LED_K</text>
+<text x="650" y="1350" font-size="18" font-weight="bold" text-anchor="start" fill="#2b2f36">3) Connectors</text>
+<text x="650" y="1376.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J1  XH-2   Motor M+/M− → NO! motor uses MD13S screw terminal (current)</text>
+<text x="650" y="1393.5" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J2  XH-4   Encoder: 3V3 / GND / A / B (shield → point SH)</text>
+<text x="650" y="1411.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J4  XH-2   Bottom limit switch: BOT_FEED via own 1k8 / BOT_SENSE</text>
+<text x="650" y="1428.5" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J5  XH-4   OLED, on controller board: +3V3_F / GND / SDA / SCL</text>
+<text x="650" y="1446.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J6  XH-2 ×5 Buttons, on controller board (IO / GND)</text>
+<text x="650" y="1463.5" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J10 XH-2   Backlight, on controller board (LED− / LED+), chain of 5 LEDs</text>
+<text x="650" y="1481.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J8A XH-4   connector + 15 cm lead for shielded 4-core, 1:1, soldered + heat-shrink</text>
+<text x="650" y="1498.5" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J8B XH-8   connector + 15 cm lead for shielded 8-core, 1:1, soldered + heat-shrink</text>
+<text x="650" y="1516.0" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">J9  no connector: M12 + fuse/WAGO at rear, wires soldered to switch</text>
+<text x="650" y="1533.5" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111">Power: WAGO 221 + MD13S / LM2596 screw terminals, 0.75 mm²</text>
+<rect x="30" y="1600" width="1740" height="316" rx="8" fill="#fafafa" stroke="#999"/>
+<text x="50" y="1630" font-size="18" font-weight="bold" text-anchor="start" fill="#111">Legend and rules</text>
+<path d="M50,1665 L110,1665" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="122" y="1670" font-size="13" font-weight="normal" text-anchor="start" fill="#111">+VIN power: H05V-K 0.75 mm² red</text>
+<path d="M610,1665 L670,1665" stroke="#111111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="682" y="1670" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GND power: 0.75 mm² black, star in WAGO</text>
+<path d="M1170,1665 L1230,1665" stroke="#8c564b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="1242" y="1670" font-size="13" font-weight="normal" text-anchor="start" fill="#111">motor M+/M−: cable H05VV-F 2×0.75 mm²</text>
+<path d="M50,1697 L110,1697" stroke="#ff7f0e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<text x="122" y="1702" font-size="13" font-weight="normal" text-anchor="start" fill="#111">+5 V: LM2596 → ESP32, HCT153, HCT14, bias, LED+ (PTC)</text>
+<path d="M610,1697 L670,1697" stroke="#9467bd" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="682" y="1702" font-size="13" font-weight="normal" text-anchor="start" fill="#111">+3.3 V: from ESP32 (encoder, INA226, OLED)</text>
+<path d="M1170,1697 L1230,1697" stroke="#111111" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="1242" y="1702" font-size="13" font-weight="normal" text-anchor="start" fill="#111">signal GND</text>
+<path d="M50,1729 L110,1729" stroke="#1f77b4" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="122" y="1734" font-size="13" font-weight="normal" text-anchor="start" fill="#111">signal 3.3 V or marked 5V HCT</text>
+<path d="M610,1729 L670,1729" stroke="#17becf" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="682" y="1734" font-size="13" font-weight="normal" text-anchor="start" fill="#111">I2C SDA/SCL</text>
+<path d="M1170,1729 L1230,1729" stroke="#aaaaaa" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="1242" y="1734" font-size="13" font-weight="normal" text-anchor="start" fill="#111">not connected / spare</text>
+<path d="M50,1775 L110,1775" stroke="#888" stroke-width="12" fill="none" opacity="0.35" stroke-dasharray="12 6"/>
+<text x="122" y="1780" font-size="13" font-weight="normal" text-anchor="start" fill="#111">shielded cable (encoder, bottom limit switch): shield to GND only in rear box</text>
+<polygon points="640,1775 648,1765 682.6,1765 682.6,1785 648,1785" fill="#fff" stroke="#1f77b4" stroke-width="1.6"/>
+<text x="652" y="1779.5" font-size="12" font-weight="bold" text-anchor="start" fill="#1f77b4">NET</text>
+<text x="700" y="1780" font-size="13" font-weight="normal" text-anchor="start" fill="#111">net label: same name = one wire</text>
+<text x="50" y="1820" font-size="14" font-weight="bold" text-anchor="start" fill="#b00020">!! Never 5 V on an ESP32 GPIO. Fix motor direction by SWAPPING M+/M− (the interlock assumes DIR=H = UP),</text>
+<text x="50" y="1842" font-size="14" font-weight="bold" text-anchor="start" fill="#b00020">   then encoder direction via the invert_encoder substitution. Main switch under the controller (left, below OLED) = emergency STOP (cuts power (VIN) and logic).</text>
+<text x="50" y="1860" font-size="12.5" font-weight="bold" text-anchor="start" fill="#111">PSU, power strip, rear box and controller sit under the desktop and move with the desk. No power runs down the leg. Fuse is at the rear BEFORE cable J9.</text>
+<text x="50" y="1882" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">Values marked [J] = estimate.</text>
+<text x="50" y="1900" font-size="13" font-weight="bold" text-anchor="start" fill="#1f4e79">VIN = PSU supply: 20 V from the laptop adapter (backup: Mean Well 24 V).</text>
+</svg>
