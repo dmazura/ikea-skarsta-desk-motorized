@@ -4,7 +4,7 @@ A hand-crank IKEA SKARSTA sit/stand desk (article 202.887.36) converted to a mot
 
 Nothing on the desk frame is drilled or cut, and the hand crank still works as a backup.
 
-![The desk from below: controller under the front edge, electronics box at the back, drive behind the right leg](docs/images/desk-underside.png)
+![Under the desktop: controller at the front edge, electronics box at the back, motor behind the right leg](docs/images/desk-underside.png)
 
 > This repo documents one finished build. Treat it as inspiration, not as a kit.
 
