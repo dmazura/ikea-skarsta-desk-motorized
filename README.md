@@ -89,7 +89,6 @@ The calibration values in `skarsta.yaml` (`counts_per_cm`, `h_home`, `h_min`, `h
 
 - **Measure the socket height first.** 15 mm under the desktop decides the whole drive layout.
 - **Print the fit template before the bracket.** It takes 14 minutes and shows whether the bolt positions match.
-- **Secure the coupling on the hex pin.** A 7 mm bore grips a 6 mm hex only by its corners. Use a cross pin or epoxy.
 - **Calibrate travel with a tape measure.** The real gear ratio differs from the nominal one by several percent.
 - **Set current limits from real runs.** Limits that are too tight read normal moves as collisions.
 
