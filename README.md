@@ -20,11 +20,6 @@ The build told as a short illustrated story: **[deskalator.dominikmazura.cz](htt
 <td width="33%" valign="top"><img src="docs/images/drawing-box.jpg" alt="Drawing: the control box with its lid off"><br><sub>The control box, lid off</sub></td>
 <td width="33%" valign="top"><img src="docs/images/drawing-board.jpg" alt="Drawing: the DESKALATOR circuit board with an ESP32 module"><br><sub>The DESKALATOR board</sub></td>
 </tr>
-<tr>
-<td width="33%" valign="top"><img src="docs/images/photo-motor-bench.jpg" alt="Photo: the gearmotor wired to the motor driver, a multimeter beside them"><br><sub>Motor and driver on the bench</sub></td>
-<td width="33%" valign="top"><img src="docs/images/photo-board.jpg" alt="Photo: a hand holding the board with the first resistors soldered in"><br><sub>The board, half soldered</sub></td>
-<td width="33%" valign="top"><img src="docs/images/photo-box.jpg" alt="Photo: the finished control box with the lid off, full of wires"><br><sub>The finished box, lid off</sub></td>
-</tr>
 </table>
 
 The drawings come from the [illustrated build story](https://deskalator.dominikmazura.cz).
