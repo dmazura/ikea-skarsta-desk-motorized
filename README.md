@@ -21,19 +21,9 @@ The build told as a short illustrated story: **[deskalator.dominikmazura.cz](htt
 <td width="33%" valign="top"><img src="docs/images/drawing-board.jpg" alt="Drawing: the DESKALATOR circuit board with an ESP32 module"><br><sub>The DESKALATOR board</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><img src="docs/images/build-1-crank.jpg" alt="Photo: the hand crank under the desktop, next to the right leg"><br><sub>Before: IKEA's hand crank</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-2-breadboard.jpg" alt="Photo: an Arduino, a breadboard and a multimeter on a cutting mat"><br><sub>First test on a breadboard</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-3-motor-bench.jpg" alt="Photo: the gearmotor wired to the motor driver, a multimeter beside them"><br><sub>Motor and driver on the bench</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><img src="docs/images/build-4-paper-test.jpg" alt="Photo: an ESP32 module lying on a 1:1 paper print of the board"><br><sub>Paper test of the board at 1:1</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-5-board.jpg" alt="Photo: the bare green circuit board, solder side up"><br><sub>The board as it arrived</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-6-soldering.jpg" alt="Photo: a hand holding the board with the first resistors soldered in"><br><sub>Soldering</sub></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><img src="docs/images/build-7-bracket-template.jpg" alt="Photo: a thin blue printed template held against the bolts under the desktop"><br><sub>Printed template for the bracket's bolt pattern</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-8-box.jpg" alt="Photo: the motor driver and the current sensor on the mounting plate inside the box"><br><sub>Driver and current sensor going into the box</sub></td>
-<td width="33%" valign="top"><img src="docs/images/build-9-box-wired.jpg" alt="Photo: the finished control box with the lid off, full of wires"><br><sub>The finished box, lid off</sub></td>
+<td width="33%" valign="top"><img src="docs/images/photo-motor-bench.jpg" alt="Photo: the gearmotor wired to the motor driver, a multimeter beside them"><br><sub>Motor and driver on the bench</sub></td>
+<td width="33%" valign="top"><img src="docs/images/photo-board.jpg" alt="Photo: a hand holding the board with the first resistors soldered in"><br><sub>The board, half soldered</sub></td>
+<td width="33%" valign="top"><img src="docs/images/photo-box.jpg" alt="Photo: the finished control box with the lid off, full of wires"><br><sub>The finished box, lid off</sub></td>
 </tr>
 </table>
 
